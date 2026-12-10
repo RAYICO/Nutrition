@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Suivi sèche</title>
+  <meta name="description" content="Suivi nutritionnel et mesures corporelles pendant la sèche.">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="color-scheme" content="dark">
+
+  <!-- iOS : mode plein écran une fois ajoutée à l'écran d'accueil -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sèche">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-onglet="jour">
+  <header class="entete" id="entete"></header>
+
+  <main id="vue" class="vue"></main>
+
+  <noscript><p class="vide">Cette app a besoin de JavaScript.</p></noscript>
+
+  <!-- Bandeau d'installation (Safari iOS uniquement, hors mode écran d'accueil) -->
+  <aside id="installation" class="bandeau bandeau-installation" hidden aria-label="Installer l'app">
+    <div>
+      <strong>Installe l'app sur ton iPhone</strong>
+      <p>Touche <span class="icone-partager" aria-label="Partager"></span> <b>Partager</b>, puis <b>Sur l'écran d'accueil</b>. Elle s'ouvrira en plein écran et marchera hors ligne.</p>
+      <p class="note">Les données saisies dans Safari ne sont pas reprises par l'app installée : installe-la avant de commencer (ou exporte puis importe).</p>
+    </div>
+    <button class="btn-icone" data-action="installation-fermer" aria-label="Masquer ce message">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </aside>
+
+  <!-- Mise à jour disponible -->
+  <aside id="mise-a-jour" class="bandeau bandeau-maj" hidden aria-label="Mise à jour">
+    <span>Nouvelle version disponible</span>
+    <button class="btn btn-primaire" data-action="maj-appliquer">Mettre à jour</button>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <nav id="onglets" class="onglets" aria-label="Navigation principale"></nav>
+
+  <dialog id="reglages" class="feuille" aria-labelledby="reglages-titre">
+    <div class="feuille-entete">
+      <h2 id="reglages-titre">Réglages</h2>
+      <button class="btn-icone" data-action="reglages-fermer" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="reglages-contenu"></div>
+  </dialog>
+
+  <input type="file" id="fichier-import" accept=".json,application/json" hidden>
+</body>
+</html>

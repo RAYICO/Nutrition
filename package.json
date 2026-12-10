@@ -1,0 +1,14 @@
+{
+  "name": "suivi-seche",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWA de suivi nutritionnel et de mesures corporelles (sèche), 100 % statique.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
